@@ -378,7 +378,7 @@ def already_running(port):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Start the PacketScope dashboard")
-    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8765")))
     parser.add_argument("--open", action="store_true", help="Open the dashboard in your default browser")
     args = parser.parse_args()
     if args.open and already_running(args.port):
