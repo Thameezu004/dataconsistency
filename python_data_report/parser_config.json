@@ -1,0 +1,145 @@
+{
+  "_comment": "Packet layouts. Field indexes are 0-based on the comma-split frame; negative indexes count from the end. Add a new entry to 'formats' for a new protocol / firmware - no Python change needed.",
+  "tsv_columns": {
+    "imei": 0,
+    "platform_time_1": 1,
+    "platform_time_2": 2
+  },
+  "tsv_time_format": "%Y-%m-%d %H:%M:%S",
+  "tsv_timezone": "IST",
+  "formats": [
+    {
+      "name": "AIS140 position packet",
+      "header": "$PVT",
+      "role": "packet",
+      "field_count": 49,
+      "fields": {
+        "packet_type": 3,
+        "alert_id": 4,
+        "live_history": 5,
+        "imei": 6,
+        "date": 9,
+        "time": 10,
+        "mode": 22,
+        "frame_no": -2,
+        "main_power": 23,
+        "ext_battery_v": 24,
+        "heading": 16
+      },
+      "date_format": "%d%m%Y",
+      "time_format": "%H%M%S",
+      "timestamp_timezone": "UTC",
+      "protocol": "AIS140"
+    },
+    {
+      "name": "NIC position packet",
+      "header": "$PVT",
+      "protocol": "NIC",
+      "role": "packet",
+      "min_fields": 26,
+      "date_format": "%d%m%Y",
+      "time_format": "%H%M%S",
+      "timestamp_timezone": "UTC",
+      "fields": {
+        "packet_type": 3,
+        "alert_id": 4,
+        "live_history": 5,
+        "imei": 6,
+        "date": 9,
+        "time": 10,
+        "mode": 22,
+        "main_power": 23,
+        "ext_battery_v": 24,
+        "frame_no": -2,
+        "heading": 16
+      }
+    },
+    {
+      "name": "VAHAN position packet",
+      "header": "$PVT",
+      "protocol": "VAHAN",
+      "role": "packet",
+      "min_fields": 26,
+      "date_format": "%d%m%Y",
+      "time_format": "%H%M%S",
+      "timestamp_timezone": "UTC",
+      "fields": {
+        "packet_type": 3,
+        "alert_id": 4,
+        "live_history": 5,
+        "imei": 6,
+        "date": 9,
+        "time": 10,
+        "mode": 22,
+        "main_power": 23,
+        "ext_battery_v": 24,
+        "frame_no": -2,
+        "heading": 16
+      }
+    },
+    {
+      "name": "NSOP position packet",
+      "header": "$NMP",
+      "protocol": "NSOP",
+      "role": "packet",
+      "min_fields": 26,
+      "date_format": "%d%m%Y",
+      "time_format": "%H%M%S",
+      "timestamp_timezone": "UTC",
+      "fields": {
+        "packet_type": 3,
+        "alert_id": 4,
+        "live_history": 5,
+        "imei": 6,
+        "date": 9,
+        "time": 10,
+        "mode": 22,
+        "main_power": 23,
+        "ext_battery_v": 24,
+        "heading": 16
+      }
+    },
+    {
+      "name": "Settings / health report",
+      "header": "$HEL",
+      "role": "settings",
+      "fields": {
+        "imei": 3
+      },
+      "interval_by_mode": {
+        "1": 7,
+        "0": 8
+      }
+    },
+    {
+      "name": "Login packet",
+      "header": "$LGN",
+      "role": "other"
+    },
+    {
+      "name": "Health monitor",
+      "header": "$HLM",
+      "role": "other"
+    },
+    {
+      "name": "Emergency packet",
+      "header": "$EPB",
+      "role": "other"
+    }
+  ],
+  "classification": {
+    "live_values": [
+      "L"
+    ],
+    "history_values": [
+      "H"
+    ],
+    "periodic_types": [
+      "NR"
+    ],
+    "health_types": [
+      "HP"
+    ]
+  },
+  "_comment_protocols": "Several protocols share the '$PVT' header (AIS140, NIC, VAHAN); the protocol of each input file is chosen in config.json -> operating_intervals (protocol_by_file / default_protocol). NSOP ('$NMP') is detected from the header. Field positions 22/23/24 (ignition, main power, external battery V) are identical in the four firmware packet builders; frame_no is omitted where the tail of the frame is variable (NSOP)."
+}

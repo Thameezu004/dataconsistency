@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PacketScope · Overview</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="preload" as="font" href="/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="container topbar">
+      <a href="#overview" class="brand" aria-label="PacketScope overview"><img src="/kingsTrack.png" alt="APM Kingstrack India Pvt Ltd" width="210" height="70"></a>
+      <nav aria-label="Main">
+        <a href="#overview"><svg class="icon"><use href="/icons.svg#layout-dashboard"/></svg>Overview</a>
+        <a href="#reports"><svg class="icon"><use href="/icons.svg#file-chart-column"/></svg>Reports</a>
+        <a href="#files"><svg class="icon"><use href="/icons.svg#database"/></svg>Raw data</a>
+      </nav>
+      <div class="utility">
+        <span id="current-user" class="current-user"></span>
+        <button data-action="users" class="icon-btn account-action" title="Manage users" aria-label="Manage users">Admin users</button>
+        <button data-action="logout" class="icon-btn account-action logout-action" title="Log out" aria-label="Log out">Log out</button>
+        <span id="connection"><i></i>Local server</span>
+        <button data-action="help" class="icon-btn" title="Help" aria-label="Help"><svg class="icon"><use href="/icons.svg#circle-help"/></svg></button>
+        <button data-action="settings" class="icon-btn" title="Report settings" aria-label="Report settings"><svg class="icon"><use href="/icons.svg#settings-2"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div id="job" role="status" hidden></div>
+    <div id="page"><div class="empty"><span class="spinner"></span>Opening workspace…</div></div>
+  </main>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <input id="picker" type="file" multiple accept=".xlsx,.xlsm,.txt,.log,.csv,.tsv" hidden>
+</body>
+</html>

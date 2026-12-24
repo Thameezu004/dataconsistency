@@ -1,0 +1,28 @@
+{
+  "_comment": "Alert id -> name. Alert names are NOT carried inside the packets (only a 2-letter type and a numeric id), so they come from this file. Seeded from the AIS140 firmware alert table (macros_ais140.h AMD3) documented in the existing framework; edit freely.",
+  "alerts": {
+    "3": "Vehicle battery disconnect",
+    "4": "Internal battery low",
+    "5": "Internal battery charged",
+    "6": "Vehicle battery reconnect",
+    "7": "Ignition ON",
+    "8": "Ignition OFF",
+    "9": "Device / box tamper",
+    "10": "Emergency ON",
+    "11": "Emergency OFF",
+    "12": "OTA parameter change",
+    "13": "Harsh braking",
+    "14": "Harsh acceleration",
+    "15": "Rash turning",
+    "16": "SOS wire tamper",
+    "17": "Overspeed",
+    "18": "Geofence entry",
+    "19": "Geofence exit",
+    "22": "Tilt",
+    "25": "Can_packet_alert"
+  },
+  "non_alert_ids": {
+    "1": "Normal / periodic",
+    "2": "History"
+  }
+}

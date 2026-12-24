@@ -1,0 +1,71 @@
+{
+  "input_dir": "input/raw_data",
+  "output_dir": "output",
+  "parser_config": "parser_config.json",
+  "alert_map": "alert_map.json",
+  "network_ports": {
+    "2G": {},
+    "4G": {
+      "IP1": "8311",
+      "IP2": "8312",
+      "IP3": "8313",
+      "IP4": "8314",
+      "IP5": "8315",
+      "IP6": "MVT/5446"
+    }
+  },
+  "tested_by": "Thameezudeen T",
+  "dataset_mode": "per_file",
+  "date_timezone": "IST",
+  "display_timezones": {
+    "UTC": 0,
+    "IST": 330
+  },
+  "file_order": "auto",
+  "expected_interval_override": {
+    "1": 20,
+    "0":3600
+  },
+  "frame_step_override": null,
+  "interval_analysis": {
+    "on_time_factor": 1.25,
+    "gap_factor": 1.5,
+    "time_jump_seconds": 86400,
+    "alert_packets_cover_live_slots": true
+  },
+  "report_name_prefix": "auto",
+  "report_title": "Data-consistency-report",
+  "detail_sheets": false,
+  "multiple_device_prefix": "Multiple-device-",
+  "unknown_imei_prefix": "Unknown-device-",
+  "report_heading": "AIS140 DATA CONSISTENCY REPORT",
+  "operating_intervals": {
+    "_comment": "Operating-interval consistency (sheet 'Interval Analysis'). State comes from ignition + main power + external battery voltage of each received normal packet.",
+    "enabled": true,
+    "tolerance_seconds": 2,
+    "count_history_packets": true,
+    "ext_battery_active_above_v": 1.0,
+    "standby_ext_battery_v": 0.0,
+    "expected_seconds": {
+      "Active": 20,
+      "Normal": 3600,
+      "Standby": {
+        "IP1": 600,
+        "IP3": 120
+      }
+    },
+    "default_protocol": "AIS140",
+    "protocol_by_file": {},
+    "ip_by_file": {},
+    "_ip_by_file_example": "e.g. {\"rawdata_mvt*\": \"IP1\"} when the file name has no 'ip<number>'; decides the Standby expected interval",
+    "angle_based": {
+      "_comment": "Angle-based packets: sent by the device when the heading changes by >= the angle threshold (default 30, set by command) between two seconds. A packet is angle-based only when BOTH the time gap and the heading change match.",
+      "enabled": true,
+      "min_heading_change_degrees": 30,
+      "max_seconds_after_previous": 2,
+      "states": [
+        "Active"
+      ]
+    }
+  }
+}
